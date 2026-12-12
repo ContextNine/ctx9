@@ -1,3 +1,5 @@
 # Private component transfer window
 
 Increase the progressing private archive transfer deadline to ten minutes while retaining the thirty-second idle timeout, size ceiling and immutable trust checks. Add a stream-level regression journey covering slow progress, the hard deadline and oversize rejection. Publish original Launcher 0.4.6 files through the existing hosted release workflow from the registered primary, verify source and published hashes, then adopt the exact launcher through Fleet before resuming the pending native component update.
+
+Completed at source `52bc1632d7c63564d476cf0ad19ba4fe9be06bff`. All 16 local cases and hosted macOS/Linux install/signature run `48939940028` pass. Primary-owned official Release `48940114926` publishes original files; archive SHA-256 is `f474f3112bde904d3201e2cfd9e4af0a59db29dcd7d1fc644dd3b7c913f99b6c`. GitHub attestation verifies exact tag, source and release workflow. The original archive installs through Fleet on two Macs and one Linux machine. All three verify version 0.4.6, private signed-component preflight and protected consumer execution.

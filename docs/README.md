@@ -1,6 +1,6 @@
 # CTX9 launcher documentation
 
-Launcher 0.4.6 gives progressing private archive downloads a bounded ten-minute window; see the release and component contract.
+Launcher 0.4.6 gives progressing private archive downloads a bounded ten-minute window; see the release and component contract and [official release acceptance](evidence/launcher-0.4.6-2026-12-12.json).
 
 - [Notenv stable feed hosting and renewal](notenv-stable-hosting.md): admitted 4.0.4, verified generation-4 renewal and independent production trust.
 - [Release and component contract, including public native archives](release-and-components.md)
