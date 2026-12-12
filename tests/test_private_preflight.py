@@ -19,6 +19,30 @@ MODULE = test_cli.MODULE
 
 
 class PrivateReleaseJourney(unittest.TestCase):
+    def test_progressing_private_archive_keeps_deadline_and_size_limits(self) -> None:
+        class Stream:
+            def __init__(self, chunks): self.chunks = iter(chunks)
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read1(self, size): return next(self.chunks, b"")
+        class Oversized:
+            def __len__(self): return 512 * 1024 * 1024 + 1
+        url = "https://gitlab.com/api/v4/projects/1/packages/generic/fixture/1.0.0/fixture.tar.gz"
+        with tempfile.TemporaryDirectory() as directory, mock.patch.object(MODULE, "private_headers", return_value={}):
+            destination = Path(directory) / "archive.tar.gz"
+            opener = mock.Mock()
+            opener.open.return_value = Stream([b"first", b"last"])
+            with mock.patch.object(MODULE.urllib.request, "build_opener", return_value=opener), mock.patch.object(MODULE.time, "monotonic", side_effect=[0,180,590]):
+                MODULE.download(url,destination,private=True)
+            self.assertEqual(destination.read_bytes(), b"firstlast")
+            self.assertEqual(opener.open.call_args.kwargs["timeout"], 30)
+            for chunks, clocks in (([b"slow"],[0,601]), ([Oversized()],[0,1])):
+                opener.open.return_value = Stream(chunks)
+                with mock.patch.object(MODULE.urllib.request, "build_opener", return_value=opener), mock.patch.object(MODULE.time, "monotonic", side_effect=clocks):
+                    with self.assertRaises(MODULE.PreflightError) as failure:
+                        MODULE.download(url,destination,private=True)
+                self.assertEqual(failure.exception.state, "transport-unavailable")
+
     def test_exact_trusted_preflight_and_install_fail_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -216,3 +216,7 @@ its own check. Canonical desired pins are saved, but primary visibility, Vault
 Git completion and primary-owned Fleet adoption remain pending. See the
 [Launcher receipt](evidence/launcher-0.4.3-2026-10-19.json). Neither this
 publication nor its isolated acceptance installs or adopts Notenv 3.0.0.
+
+### Private archive transfer window
+
+Launcher 0.4.6 allows a progressing private archive transfer up to ten minutes. The former two-minute total window could reject a large native archive on a slow connection even while bytes continued arriving. The 30-second socket timeout and 512 MiB size ceiling still apply. Signed source/catalog checks, redirect restrictions and the final archive checksum remain mandatory.

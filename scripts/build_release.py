@@ -12,7 +12,7 @@ import subprocess
 import tarfile
 from pathlib import Path
 
-VERSION = "0.4.5"
+VERSION = "0.4.6"
 FILES = (
     "AGENTS.md",
     "LICENSE",

@@ -22,7 +22,7 @@ import urllib.request
 from pathlib import Path, PurePosixPath
 from typing import Any, NamedTuple
 
-VERSION = "0.4.5"
+VERSION = "0.4.6"
 PRIVATE_CREDENTIAL_BINDING = "ctx9-gitlab-group-read"
 PRIVATE_AUTH_GUARD = "CTX9_PRIVATE_AUTH_READY"
 PREFLIGHT_STATES = {
@@ -528,7 +528,7 @@ def download(url: str, destination: Path, *, private: bool = False) -> None:
     try:
         opener = urllib.request.build_opener(NoPrivateRedirect()) if private else urllib.request.build_opener()
         with opener.open(request, timeout=30) as response, destination.open("wb") as output:
-            deadline = time.monotonic() + 120
+            deadline = time.monotonic() + 600
             size = 0
             while chunk := response.read1(1024 * 1024):
                 size += len(chunk)
