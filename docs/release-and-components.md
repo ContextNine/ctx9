@@ -68,11 +68,9 @@ separate from launcher version tags. Publish original signed platform archives,
 their checksums, the original record/bundle and reviewed corresponding source.
 Do not publish private Git history, custody, retained operation ZIPs or the raw
 private image-source archive. Download consumers need no GitHub or GitLab login.
-The manual native-download attestation workflow anonymously downloads and verifies
-the original signature, source/version and reviewed source digest before issuing
-additional public GitHub attestations. It cannot publish assets, deploy or update
-a machine. Preview publication does not admit a component to the public catalog
-or stable updates.
+Preview publication does not admit a component to the public catalog or stable
+updates. Original Notenv release signatures remain authoritative; this repository
+does not issue supplementary native-download attestations.
 
 ## Private catalog overlay
 
