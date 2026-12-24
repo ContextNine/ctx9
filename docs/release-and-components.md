@@ -218,3 +218,7 @@ publication nor its isolated acceptance installs or adopts Notenv 3.0.0.
 ### Private archive transfer window
 
 Launcher 0.4.6 allows a progressing private archive transfer up to ten minutes. The former two-minute total window could reject a large native archive on a slow connection even while bytes continued arriving. The 30-second socket timeout and 512 MiB size ceiling still apply. Signed source/catalog checks, redirect restrictions and the final archive checksum remain mandatory.
+
+## Fleet removal
+
+Launcher 0.4.7 removes Fleet from the public catalog. Its source repository, `ContextNine/the-skill-problem-system`, became private on 2026-12-16, so anonymous downloads fail and the catalog may not reference it. Fleet machines receive Fleet from their own Vault source through `fleet sync`. Return Fleet to the catalog only after it has a public release artifact.

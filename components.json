@@ -127,28 +127,6 @@
       "documentation": "https://github.com/ContextNine/ctx9/releases/tag/notenv-v3.0.0"
     },
     {
-      "id": "fleet",
-      "name": "Fleet",
-      "version": "0.2.19",
-      "platforms": ["linux", "macos"],
-      "architectures": ["aarch64", "x86_64"],
-      "release": {
-        "repository": "ContextNine/the-skill-problem-system",
-        "tag": "v0.3.3",
-        "archive_url": "https://github.com/ContextNine/the-skill-problem-system/releases/download/v0.3.3/the-skill-problem-system-0.3.3.tar.gz",
-        "archive_sha256": "3364b76dc2175804bc19db857346a48b20624f15bd13f8c25cb5ab74c4ca4ea1",
-        "archive_root": "."
-      },
-      "installer": {
-        "path": "internal/src/fleet.py",
-        "install_args": ["install", "--apply", "--runtime-upgrade"],
-        "doctor_args": ["verify"],
-        "uninstall_args": ["uninstall", "--apply"]
-      },
-      "provides": ["command:fleet"],
-      "documentation": "https://github.com/ContextNine/the-skill-problem-system#readme"
-    },
-    {
       "id": "vault",
       "name": "Context Vault",
       "version": "0.3.1",

@@ -1,6 +1,6 @@
 # CTX9 launcher documentation
 
-Launcher 0.4.6 gives progressing private archive downloads a bounded ten-minute window; see the release and component contract and [official release acceptance](evidence/launcher-0.4.6-2026-12-12.json).
+Launcher 0.4.7 removes Fleet from the public catalog; see [the release and component contract](release-and-components.md#fleet-removal). Launcher 0.4.6 gives progressing private archive downloads a bounded ten-minute window; see the release and component contract and [official release acceptance](evidence/launcher-0.4.6-2026-12-12.json).
 
 - [Notenv stable feed hosting](notenv-stable-hosting.md): retained feed data, retired automatic renewal and historical admission evidence.
 - [Release and component contract, including public native archives](release-and-components.md)
