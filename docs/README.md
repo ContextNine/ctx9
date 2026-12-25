@@ -2,7 +2,7 @@
 
 Launcher 0.4.7 removes Fleet from the public catalog; see [the release and component contract](release-and-components.md#fleet-removal). Launcher 0.4.6 gives progressing private archive downloads a bounded ten-minute window; see the release and component contract and [official release acceptance](evidence/launcher-0.4.6-2026-12-12.json).
 
-- [Notenv stable feed hosting](notenv-stable-hosting.md): retained feed data, retired automatic renewal and historical admission evidence.
+- [Notenv 3 and 4 stable feed hosting](notenv-stable-hosting.md), retired with the server: retained feed data, retired automatic renewal and historical admission evidence.
 - [Release and component contract, including public native archives](release-and-components.md)
 - [Public Notenv 3.0.0 catalog acceptance](evidence/notenv-public-3.0.0-2026-10-19.json)
 - [Official Launcher 0.4.4 download acceptance](evidence/launcher-0.4.4-2026-10-19.json)
