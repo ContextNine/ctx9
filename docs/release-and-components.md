@@ -223,6 +223,21 @@ Launcher 0.4.6 allows a progressing private archive transfer up to ten minutes. 
 
 Launcher 0.4.7 removes Fleet from the public catalog. Its source repository, `ContextNine/the-skill-problem-system`, became private on 2026-12-16, so anonymous downloads fail and the catalog may not reference it. Fleet machines receive Fleet from their own Vault source through `fleet sync`. Return Fleet to the catalog only after it has a public release artifact.
 
-## Notenv removal
+## Notenv download
 
-Notenv 3 needs a server that no longer runs, so the catalog on `master` no longer lists it; the next launcher release carries the change. Notenv 5 is a private command line tool that Fleet installs from its own GitHub release. The old public archives stay on GitHub as history.
+Notenv is not a catalog component. It has its own public download with one version, always the newest:
+
+- `https://ctx9.com/notenv/install.sh`, which redirects to `notenv/install.sh` on the release below
+- `https://github.com/ContextNine/ctx9/releases/download/notenv/notenv-darwin-arm64.tar.gz`
+- `https://github.com/ContextNine/ctx9/releases/download/notenv/notenv-linux-x64.tar.gz`
+- `https://github.com/ContextNine/ctx9/releases/download/notenv/SHA256SUMS`
+
+The release tag `notenv` and the file names never change. To publish a newer version, run Release local CLI in `ContextNine/notenv`, then [Publish Notenv](../.github/workflows/publish-notenv.yml) here:
+
+```bash
+gh workflow run publish-notenv.yml --repo ContextNine/ctx9
+```
+
+It packages the newest `local-cli-v*` tag, runs `notenv/smoke-test.sh` on macOS and Linux, and replaces the files only when both pass. The source repository is private, so the `notenv` environment holds `NOTENV_SOURCE_DEPLOY_KEY`, a deploy key that can only read it. Only `master` can use that environment.
+
+Notenv 3 and 4 needed a server that no longer runs, so the catalog on `master` no longer lists them; the next launcher release carries the change.

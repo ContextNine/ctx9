@@ -32,6 +32,12 @@ ctx9 doctor
 
 `components.json` is the release catalog. Every component remains independently versioned and owns its installer and doctor. `ctx9 update` installs the exact component versions approved by the installed launcher catalog; updating the launcher provides a newer catalog.
 
+Notenv installs on its own, and the same command updates it:
+
+```bash
+curl -fsSL https://ctx9.com/notenv/install.sh | sh
+```
+
 Private components keep their own catalog and credentials.
 
 The catalog includes Context Vault, [Codex Repo Sync](https://github.com/ContextNine/codex-repo-sync), [CodeFolderSync](https://github.com/ContextNine/codefoldersync), the dependency-free [Publisher CLI](https://github.com/ContextNine/publisher), and the source-stamped Testimonials management CLI. The commands have distinct jobs: `ctx9` manages components on one machine and `vault` manages Vault content and upgrades.

@@ -1,0 +1,96 @@
+name: Publish Notenv
+
+# Run by hand. Packages the newest released Notenv CLI and replaces the public download.
+# The release tag `notenv` and its file names never change, so download links never change either.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-notenv
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: notenv
+    outputs:
+      version: ${{ steps.source.outputs.version }}
+    steps:
+      # The source repository is private. This key can only read it.
+      - name: Get the newest released source
+        id: source
+        env:
+          DEPLOY_KEY: ${{ secrets.NOTENV_SOURCE_DEPLOY_KEY }}
+        run: |
+          key="$(mktemp)"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          url=git@github.com:ContextNine/notenv.git
+          tag="$(git ls-remote --tags --refs "$url" 'local-cli-v*' | sed 's|.*refs/tags/||' | sort -V | tail -1)"
+          test -n "$tag"
+          git clone --quiet --depth 1 --branch "$tag" "$url" source
+          echo "version=${tag#local-cli-v}" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: source/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.15.0
+      - name: Package
+        working-directory: source
+        run: |
+          pnpm install --frozen-lockfile
+          mkdir -p "$GITHUB_WORKSPACE/files"
+          for platform in linux-x64 darwin-arm64; do
+            node scripts/package-local-cli.mjs --platform "$platform" --out packaged
+            mv packaged/notenv-*-"$platform".tar.gz "$GITHUB_WORKSPACE/files/notenv-$platform.tar.gz"
+          done
+          cd "$GITHUB_WORKSPACE/files" && sha256sum *.tar.gz | tee SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: notenv
+          path: files
+          retention-days: 1
+
+  test:
+    needs: package
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: notenv
+          path: files
+      - run: sh notenv/smoke-test.sh files
+
+  publish:
+    needs: [package, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: notenv
+          path: files
+      - name: Replace the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.package.outputs.version }}
+        run: |
+          notes="Notenv $VERSION. Install or update with: curl -fsSL https://ctx9.com/notenv/install.sh | sh"
+          gh release view notenv >/dev/null 2>&1 ||
+            gh release create notenv --target "$GITHUB_SHA" --latest=false --title Notenv --notes "$notes"
+          gh release upload notenv files/* notenv/install.sh --clobber
+          gh release edit notenv --title "Notenv $VERSION" --notes "$notes"
